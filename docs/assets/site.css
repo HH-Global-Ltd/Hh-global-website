@@ -1334,3 +1334,65 @@ a.card-link {
    so the two paragraphs ran together with no gap. Space them from the
    container, which nothing else touches. */
 .hero .hero-partner-body { display: flex; flex-direction: column; gap: 14px; }
+
+/* ─ SERVICE TILES, Mark 2 Dec ─
+   "The 6 services need to stand out more, they also need to be live
+   hyperlinks." They were already anchors, but at rest they read as a list of
+   labels: no border, no box, and the arrow only appeared on hover. They are
+   now bordered tiles that look pressable before you touch them, under a What
+   We Do label so the block reads as a section rather than a caption. */
+.hero .hero-services-head { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(201,170,125,0.35); }
+.hero .hero-services-head .section-tag { margin: 0 0 18px; }
+.hero .hero-services {
+ margin-top: 0;
+ padding-top: 0;
+ border-top: none;
+ gap: 14px;
+ }
+.hero .hero-services a {
+ padding: 15px 17px;
+ margin: 0;
+ border: 1px solid rgba(201,170,125,0.30);
+ border-left: 3px solid rgba(201,170,125,0.55);
+ border-radius: 3px;
+ background-color: rgba(255,255,255,0.035);
+ transition: border-color .18s, background-color .18s, transform .18s;
+ }
+.hero .hero-services a strong {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ gap: 10px;
+ font-size: 15.5px;
+ margin-bottom: 6px;
+ }
+.hero .hero-services a strong i {
+ font-style: normal;
+ color: var(--gold);
+ opacity: 0.65;
+ transition: transform .18s, opacity .18s;
+ }
+.hero .hero-services a strong::after { content: none; }
+.hero .hero-services a:hover,
+.hero .hero-services a:focus-visible {
+ border-color: var(--gold);
+ border-left-color: var(--gold);
+ border-left-width: 3px;
+ padding-left: 17px;
+ background-color: rgba(201,170,125,0.13);
+ transform: translateY(-2px);
+ }
+.hero .hero-services a:hover strong i,
+.hero .hero-services a:focus-visible strong i { opacity: 1; transform: translateX(4px); }
+@media (max-width: 520px) {
+ .hero .hero-services a { padding: 13px 15px; }
+ /* the one-line descriptions stay hidden on phones, as before: six tiles with
+    a description each put the services two screens down */
+ }
+/* Phones: the tiles added 330px to a band that was already long, so there they
+   are a single line each, name and arrow, nothing else. */
+@media (max-width: 520px) {
+ .hero .hero-services { gap: 9px; }
+ .hero .hero-services a { padding: 11px 14px; }
+ .hero .hero-services a strong { font-size: 14.5px; margin-bottom: 0; }
+ }
