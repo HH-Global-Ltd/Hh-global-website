@@ -69,7 +69,7 @@
     .section-heading { margin-bottom: 16px; color: var(--navy); }
     .section-heading em { color: var(--gold); font-style: italic; }
     h2 em { font-size: 0.82em; }
-    .section-lead { font-size: 16px; line-height: 1.2; color: var(--text-mid); max-width: 680px; }
+    .section-lead { font-size: 16px; line-height: 1.6; color: var(--text-mid); max-width: 680px; }
 
     .container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
     .section { padding: 80px 0; }
@@ -140,8 +140,8 @@
         image-set(url('hero-bg-cells.webp') type('image/webp'), url('hero-bg-cells.jpg') type('image/jpeg')) center/cover no-repeat;
       display: grid; align-content: center;
       position: relative; overflow: hidden;
-      min-height: 560px;
-      padding: 120px 0 64px;
+      min-height: 590px;
+      padding: 108px 0 60px;
     }
     .hero > .container { width: 100%; }
     .hero::before {
@@ -229,6 +229,8 @@
       transition: all 0.25s;
       position: relative;
       border-top: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
     }
     .pillar-card:hover { box-shadow: 0 8px 30px rgba(11,31,63,0.06); transform: translateY(-2px); }
     .pillar-num {
@@ -243,6 +245,10 @@
       list-style: none; padding: 0; margin: 0;
       border-top: 1px solid var(--border); padding-top: 14px;
     }
+    /* Bottom-pin the trailing list so the cards in a row end on the same line.
+       Specificity must beat the later `ul:not([class])` rule, which sets
+       margin-top at equal specificity and so would otherwise win on order. */
+    .pillars-grid .pillar-card > ul:last-child { margin-top: auto; }
     .pillar-card li {
       font-size: 13px; color: var(--text-light);
       padding: 4px 0; padding-left: 18px;
@@ -392,7 +398,8 @@
       margin-top: 48px;
     }
     .persona-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -428,6 +435,7 @@
       margin-bottom: 14px;
     }
     .persona-link {
+      margin-top: auto;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.2px;
@@ -875,25 +883,25 @@
         <div class="persona-num">01</div>
         <h3 class="subhead">For Founders</h3>
         <p>Scientific platform under build. Fractional CSO mandate or investor-grade scientific narrative required for raise, partnership, or board reporting.</p>
-        <div class="persona-link">Scientific Leadership →</div>
+        <div class="persona-link">Scientific Leadership&nbsp;→</div>
       </a>
       <a href="#pillars" class="persona-card">
         <div class="persona-num">02</div>
         <h3 class="subhead">For Pharma &amp; CRO</h3>
         <p>Method validation, technical-file authoring, regulator-facing submissions, or scientific oversight on a sponsor-CRO partnership.</p>
-        <div class="persona-link">Regulatory &amp; Method Science →</div>
+        <div class="persona-link">Regulatory &amp; Method Science&nbsp;→</div>
       </a>
       <a href="#pillars" class="persona-card">
         <div class="persona-num">03</div>
         <h3 class="subhead">For Regulated Labs</h3>
         <p>Greenfield ISO 17025 / 15189 build, accreditation programme, or upgrade of an existing laboratory to an audit-ready operating model.</p>
-        <div class="persona-link">Laboratory Architecture →</div>
+        <div class="persona-link">Laboratory Architecture&nbsp;→</div>
       </a>
       <a href="#pillars" class="persona-card">
         <div class="persona-num">04</div>
         <h3 class="subhead">For Investors &amp; Boards</h3>
         <p>Scientific due diligence on a target, second opinion on a portfolio company, or fractional CSO oversight across a hold period.</p>
-        <div class="persona-link">Scientific Due Diligence →</div>
+        <div class="persona-link">Scientific Due Diligence&nbsp;→</div>
       </a>
     </div>
   </div>
