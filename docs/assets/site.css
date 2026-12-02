@@ -1184,3 +1184,44 @@ a.card-link {
  .hero-services strong { margin-bottom: 0; }
  .hero-note { margin-top: 18px; font-size: 13px; }
  }
+
+/* Mark, 2 Dec: "One scientific partner" belongs inside the navy band, not in a
+   separate section below it. Two columns on desktop so the heading and the
+   paragraph sit side by side rather than adding a full column of text to the
+   fold; stacked on phones. */
+.hero-partner {
+ margin-top: 36px;
+ padding-top: 28px;
+ border-top: 1px solid rgba(201,170,125,0.35);
+ display: grid;
+ grid-template-columns: 1fr 1.55fr;
+ gap: 24px 56px;
+ align-items: start;
+ }
+.hero-partner-head .section-tag { margin-bottom: 10px; }
+.hero-partner-head h2 {
+ font-family: 'Playfair Display', serif;
+ color: #fff;
+ font-size: clamp(21px, 2vw, 27px);
+ line-height: 1.22;
+ font-weight: 500;
+ margin: 0;
+ }
+/* .hero p is declared in each page's own style block, which loads after this
+   file. Equal specificity, later in the cascade, so it wins: without the extra
+   .hero here the paragraphs keep a 40px bottom margin and a 1.45 line height. */
+.hero .hero-partner-body p {
+ color: rgba(255,255,255,0.68);
+ font-size: 14.5px;
+ line-height: 1.7;
+ margin: 0;
+ max-width: none;
+ }
+.hero .hero-partner-body p + p { margin-top: 14px; }
+@media (max-width: 860px) {
+ .hero-partner { grid-template-columns: 1fr; gap: 16px; }
+ }
+@media (max-width: 520px) {
+ .hero-partner { margin-top: 26px; padding-top: 20px; }
+ .hero .hero-partner-body p { font-size: 14px; }
+ }
