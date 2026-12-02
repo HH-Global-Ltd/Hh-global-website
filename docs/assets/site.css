@@ -12,7 +12,7 @@
    Edit site-wide type, colour and spacing HERE, not per page. */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 68px; }
-h1 { font-size: clamp(26px, 3.5vw, 44px); }
+h1 { font-size: clamp(26px, 4vw, 42px); }
 h2 { font-size: clamp(18px, 2.6vw, 32px); }
 h3 { font-size: clamp(16px, 1.8vw, 21px); }
 /* ─ LAYOUT ─ */
