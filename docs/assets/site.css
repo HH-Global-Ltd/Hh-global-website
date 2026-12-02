@@ -1341,10 +1341,13 @@ a.card-link {
    labels: no border, no box, and the arrow only appeared on hover. They are
    now bordered tiles that look pressable before you touch them, under a What
    We Do label so the block reads as a section rather than a caption. */
-.hero .hero-services-head { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(201,170,125,0.35); }
-.hero .hero-services-head .section-tag { margin: 0 0 18px; }
+/* Mark, 2 Dec (annotated screenshot): the What We Do label is struck out and
+   the two calls to action move above the tiles. The gold rule and the band
+   spacing therefore belong to the button row, and the tiles follow it on plain
+   margin with no rule of their own. */
+.hero .hero-btns-row { margin-top: 36px; padding-top: 28px; }
 .hero .hero-services {
- margin-top: 0;
+ margin-top: 26px;
  padding-top: 0;
  border-top: none;
  gap: 14px;
