@@ -1311,3 +1311,26 @@ a.card-link {
 @media (max-width: 900px) {
  .hero.has-services .hero-inner { grid-template-columns: 1fr; }
  }
+
+/* Mark, 2 Dec: two pockets of dead navy, one under the standfirst beside the
+   images and one under the approach heading beside its own paragraphs. Both
+   came from short columns next to tall ones. The approach block now sits in
+   the headline column, directly under the standfirst, so the left column runs
+   to roughly the height of the images and the approach is a single column with
+   nothing beside it. */
+.hero-content .hero-partner {
+ grid-template-columns: 1fr;
+ gap: 14px;
+ margin-top: 28px;
+ padding-top: 24px;
+ }
+.hero-content .hero-partner-head h2 { font-size: clamp(20px, 1.7vw, 23px); }
+.hero .hero-content .hero-partner-body p { font-size: 15px; line-height: 1.62; }
+/* and the images fill the row rather than leaving navy under themselves */
+@media (min-width: 901px) {
+ .hero.has-services .hero-images { height: auto; align-self: stretch; min-height: 380px; }
+ }
+/* The adjacent-sibling margin was reading back as 0 whatever its specificity,
+   so the two paragraphs ran together with no gap. Space them from the
+   container, which nothing else touches. */
+.hero .hero-partner-body { display: flex; flex-direction: column; gap: 14px; }
