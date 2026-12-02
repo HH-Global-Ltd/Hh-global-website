@@ -1729,3 +1729,29 @@ a.card-link {
  .reveal-on .reveal,
  .reveal-on .reveal-group > * { opacity: 1; transform: none; transition: none; }
  }
+
+/* ─ Mark, 2 Dec (numbered annotation) ─
+   He marked the Our Approach heading and its paragraphs "1", the page headline
+   and standfirst "2", and asked for 2 at the size of 1. So the headline now
+   matches the approach heading and the standfirst matches the approach
+   paragraphs, rather than sitting two steps above them. The headline keeps the
+   serif face and a little more weight so it still reads as the page title at
+   the same size. */
+.hero.has-services .hero-content h1 {
+ font-size: clamp(20px, 1.7vw, 23px);
+ line-height: 1.28;
+ margin-bottom: 16px;
+ }
+.hero.has-services .hero-content > p {
+ font-size: 15px;
+ line-height: 1.62;
+ }
+/* And the six service names in gold and bold, which the arrows pointed at. */
+.hero .hero-services a strong {
+ color: var(--gold);
+ font-weight: 700;
+ }
+/* The name was previously white and turned gold on hover; with gold at rest the
+   hover needs its own step, so it lifts to the lighter gold. */
+.hero .hero-services a:hover strong,
+.hero .hero-services a:focus-visible strong { color: var(--gold-light); }
