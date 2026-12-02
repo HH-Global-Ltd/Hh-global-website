@@ -1272,3 +1272,42 @@ a.card-link {
  flex-wrap: wrap;
  gap: 14px;
  }
+
+/* ─ CONDENSED HERO: alignment and type, Mark 2 Dec ─
+   Three things were wrong. The text column was vertically centred in the row
+   while the images filled it, so the copy started 78px below the top image.
+   The headline needed 606px and had 574px, so it broke "through" onto a line
+   of its own. And the standfirst, the service names and their descriptions
+   were running at 15px, 14px and 12.5px, small for the opening band.
+   Every selector carries .hero because each page's own style block loads after
+   this file and wins at equal specificity. */
+.hero.has-services .hero-inner {
+ align-items: start;
+ grid-template-columns: 1.22fr 1fr;
+ }
+.hero.has-services .hero-content .section-tag { margin-top: 2px; }
+/* 42px needed 606px and the column gives 602, which is too fine a margin to
+   trust across font rendering. 40px needs 577px. */
+.hero.has-services h1 { font-size: clamp(26px, 3.6vw, 40px); margin-bottom: 20px; }
+.hero.has-services .hero-content p {
+ font-size: 16.5px;
+ line-height: 1.65;
+ color: rgba(255,255,255,0.72);
+ margin: 0;
+ max-width: 620px;
+ }
+.hero .hero-services strong { font-size: 15px; margin-bottom: 5px; }
+.hero .hero-services span { font-size: 13px; line-height: 1.45; }
+/* one separation value for every block inside the band */
+.hero .hero-partner,
+.hero .hero-services,
+.hero .hero-btns-row { margin-top: 36px; padding-top: 28px; }
+/* one step down from the standfirst, one step up from the service lines */
+.hero .hero-partner-body p { font-size: 15.5px; line-height: 1.68; }
+
+/* The two-column override above beats the existing @media 900 single-column
+   rule on specificity, which left the hero in two columns of 150px and 89px at
+   390px wide. Restore the stack with a matching selector. */
+@media (max-width: 900px) {
+ .hero.has-services .hero-inner { grid-template-columns: 1fr; }
+ }
