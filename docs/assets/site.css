@@ -1399,3 +1399,333 @@ a.card-link {
  .hero .hero-services a { padding: 11px 14px; }
  .hero .hero-services a strong { font-size: 14.5px; margin-bottom: 0; }
  }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   HERO DIAGRAMS
+   Mark, 2 Dec: the inner pages declared a two-column hero and only filled
+   the left one, so every page but Home carried roughly 520 x 330 of empty
+   navy to the right of the headline. The live site solves this with
+   animated SVG diagrams sitting in that slot. Five of them are brought over
+   verbatim below (sp, lp, ip, mx, oh); the remaining pages get new ones
+   built on the shared hd engine, which is the same idiom: a stroke drawn
+   on, nodes and labels fading in behind it, a 14s loop, and a static
+   fallback under prefers-reduced-motion.
+   ───────────────────────────────────────────────────────────────────────── */
+.hd { width: 100%; height: auto; display: block; font-family: 'Inter', system-ui, sans-serif; }
+.hd-narrow { display: none; }
+.hd-w { fill: none; stroke: #C5A25B; stroke-width: 1.6; stroke-linecap: square;
+ stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: hdDraw 14s ease-in-out infinite; }
+.hd-node { fill: rgba(11,31,63,.9); stroke: #C5A25B; stroke-width: 1.4;
+ opacity: 0; animation: hdFade 14s ease-in-out infinite; }
+.hd-node-key { fill: rgba(197,162,91,.14); }
+.hd-grid { opacity: 0; animation: hdFade 14s ease-in-out infinite; }
+.hd-mk { fill: #C5A25B; opacity: 0; animation: hdFade 14s ease-in-out infinite; }
+.hd-n { fill: #C5A25B; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; }
+.hd-t { fill: #D8E0EE; font-size: 14.5px; font-weight: 600; letter-spacing: .4px; }
+.hd-s { fill: #9FB0CD; font-size: 11.5px; }
+.hd-ch { fill: #C5A25B; font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px; }
+.hd-lb text { opacity: 0; animation: hdFade 14s ease-in-out infinite; }
+.hd-d1 { animation-delay: 0s; } .hd-d2 { animation-delay: .3s; }
+.hd-d3 { animation-delay: .6s; } .hd-d4 { animation-delay: .9s; }
+.hd-d5 { animation-delay: 1.2s; } .hd-d6 { animation-delay: 1.5s; }
+.hd-l1 { animation-delay: 1.5s; } .hd-l2 { animation-delay: 1.8s; }
+.hd-l3 { animation-delay: 2.1s; } .hd-l4 { animation-delay: 2.4s; }
+.hd-l5 { animation-delay: 2.7s; } .hd-l6 { animation-delay: 3.0s; }
+.hd-dot { fill: #fff; filter: drop-shadow(0 0 6px rgba(216,191,148,.9)); }
+.hd-cap { fill: #6F7F99; font-size: 11px; font-style: italic; opacity: 0;
+ animation: hdFade 14s ease-in-out infinite; animation-delay: 3.4s; }
+@keyframes hdDraw { 0% { stroke-dashoffset: 1600; } 18% { stroke-dashoffset: 0; }
+ 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes hdFade { 0%, 10% { opacity: 0; } 22% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 900px) {
+ .hd { max-width: 420px; margin: 0 auto; }
+ .hd-wide { display: none; }
+ .hd-narrow { display: block; }
+ }
+@media (prefers-reduced-motion: reduce) {
+ .hd-w { stroke-dashoffset: 0; animation: none; }
+ .hd-node, .hd-grid, .hd-mk, .hd-lb text, .hd-cap { opacity: 1; animation: none; }
+ .hd-dot { display: none; }
+ }
+
+/* The five brought over from the live site, selectors and timings unchanged. */
+
+/* evidence chain (scientific-practice.html) */
+/* ─ EVIDENCE CHAIN DIAGRAM ─ */
+    .sp { width:100%;height:auto;display:block;font-family:'Inter',system-ui,sans-serif }
+.sp-narrow { display:none }
+.sp-w { fill:none;stroke:#C5A25B;stroke-width:1.6;stroke-linecap:square;
+      stroke-dasharray:1400;stroke-dashoffset:1400;animation:spDraw 14s ease-in-out infinite }
+.sp-node { fill:rgba(11,31,63,.9);stroke:#C5A25B;stroke-width:1.4;
+      opacity:0;animation:spFade 14s ease-in-out infinite }
+.sp-node-end { fill:rgba(197,162,91,.14) }
+.sp-grid { opacity:0;animation:spFade 14s ease-in-out infinite }
+.sp-n { fill:#C5A25B;font-size:11px;font-weight:700;letter-spacing:1.6px }
+.sp-t { fill:#D8E0EE;font-size:15px;font-weight:600;letter-spacing:.4px }
+.sp-s { fill:#9FB0CD;font-size:11.5px }
+.sp-ch { fill:#C5A25B;font-size:10.5px;font-weight:700;letter-spacing:1.8px }
+.sp-lb text { opacity:0;animation:spFade 14s ease-in-out infinite }
+.sp-d1 { animation-delay:0s }
+.sp-d2 { animation-delay:.3s }
+.sp-d3 { animation-delay:.6s }
+.sp-d4 { animation-delay:.9s }
+.sp-d5 { animation-delay:1.2s }
+.sp-l1 { animation-delay:1.5s }
+.sp-l2 { animation-delay:1.8s }
+.sp-l3 { animation-delay:2.1s }
+.sp-l4 { animation-delay:2.4s }
+.sp-l5 { animation-delay:2.7s }
+.sp-l6 { animation-delay:3.1s }
+.sp-dot { fill:#fff;filter:drop-shadow(0 0 6px rgba(216,191,148,.9)) }
+.sp-cap { fill:#6F7F99;font-size:11px;font-style:italic;opacity:0;
+      animation:spFade 14s ease-in-out infinite;animation-delay:3.4s }
+@keyframes spDraw { 0%{stroke-dashoffset:1400} 18%{stroke-dashoffset:0}
+      92%{stroke-dashoffset:0;opacity:1} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes spFade { 0%,10%{opacity:0} 22%{opacity:1} 92%{opacity:1} 100%{opacity:0} }
+@media (max-width: 880px) {
+ .sp { max-width: 420px; margin: 0 auto; }
+ .sp-wide { display:none }
+ .sp-narrow { display:block }
+}
+@media (prefers-reduced-motion: reduce) {
+ .sp-w,.sp-node,.sp-grid,.sp-lb text,.sp-cap { opacity:1;animation:none;stroke-dashoffset:0 }
+ .sp-dot { display:none }
+}
+
+/* laboratory plan (labarchitect.html) */
+.lp{width:100%;height:auto;display:block;font-family:'Inter',system-ui,sans-serif}
+.lp-w{fill:none;stroke:#C5A25B;stroke-width:1.6;stroke-linecap:square;
+ stroke-dasharray:2600;stroke-dashoffset:2600;animation:lpDraw 14s ease-in-out infinite}
+.lp-d1{animation-delay:0s}
+.lp-d2{animation-delay:.35s}
+.lp-d3{animation-delay:.7s}
+.lp-d4{animation-delay:1.05s}
+.lp-d5{animation-delay:1.4s}
+@keyframes lpDraw{0%{stroke-dashoffset:2600}18%{stroke-dashoffset:0}
+ 92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.lp-clean{fill:rgba(197,162,91,.07);stroke:#C5A25B;stroke-width:1.2;stroke-dasharray:5 5;
+ opacity:0;animation:lpFade 14s ease-in-out infinite;animation-delay:1.7s}
+.lp-grid{opacity:0;animation:lpFade 14s ease-in-out infinite}
+@keyframes lpFade{0%,10%{opacity:0}22%{opacity:1}92%{opacity:1}100%{opacity:0}}
+.lp-n{fill:#C5A25B;font-size:11px;font-weight:700;letter-spacing:1.6px}
+.lp-t{fill:#D8E0EE;font-size:14px;font-weight:600}
+.lp-s{fill:#9FB0CD;font-size:11px;letter-spacing:1.4px}
+.lp-lb text{opacity:0;animation:lpFade 14s ease-in-out infinite}
+.lp-l1 {animation-delay:1.9s}
+.lp-l2{animation-delay:2.1s}
+.lp-l3{animation-delay:2.3s}
+.lp-l4{animation-delay:2.5s}
+.lp-l5{animation-delay:2.7s}
+.lp-l6{animation-delay:2.9s}
+.lp-l7{animation-delay:3.1s}
+.lp-flow{fill:none;stroke:#D8BF94;stroke-width:1.6;stroke-dasharray:6 8;opacity:0;
+ animation:lpFade 14s ease-in-out infinite;animation-delay:3.3s}
+.lp-dot{fill:#fff;filter:drop-shadow(0 0 6px rgba(216,191,148,.9))}
+.lp-cap{fill:#6F7F99;font-size:11px;font-style:italic;opacity:0;
+ animation:lpFade 14s ease-in-out infinite;animation-delay:3.6s}
+@media(prefers-reduced-motion:reduce) {
+ .lp-w{stroke-dashoffset:0;animation:none}
+ .lp-clean,.lp-grid,.lp-lb text,.lp-flow,.lp-cap{opacity:1;animation:none}
+ .lp-dot{display:none}
+}
+
+/* innovation pipeline (innovation-ip.html) */
+/* ─ INNOVATION & IP ─ */
+ .ip-category-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+ gap: 28px;
+ margin-top: 54px;
+ }
+.ip-category {
+ background: var(--white);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 32px;
+ transition: all 0.25s;
+ position: relative; overflow: hidden;
+ }
+.ip-category::before {
+ content: ''; position: absolute; top: 0; left: 0; right: 0;
+ height: 3px; background: var(--gold);
+ transform: scaleX(0); transition: transform 0.3s ease; z-index: 1;
+ }
+.ip-category:hover {
+ border-color: var(--gold);
+ box-shadow: 0 8px 30px rgba(201,170,125,0.12);
+ transform: translateY(-2px);
+ }
+.ip-category:hover::before { transform: scaleX(1); }
+.ip-category h3 {
+ color: var(--navy);
+ font-size: 18px;
+ font-weight: 600;
+ margin-bottom: 14px;
+ line-height: 1.2;
+ }
+.ip-category > p {
+ font-size: 14px;
+ line-height: 1.4;
+ color: var(--text-light);
+ margin-bottom: 18px;
+ }
+.ip-category li {
+ font-size: 14px;
+ line-height: 1.4;
+ color: var(--text-light);
+ margin-bottom: 16px;
+ padding-left: 20px;
+ position: relative;
+ }
+@media (max-width: 768px) {
+ .about-grid, .team-grid, .ip-grid { grid-template-columns: 1fr; }
+}
+/* ─ INNOVATION PIPELINE DIAGRAM ─ */
+ .ip { width:100%;height:auto;display:block;font-family:'Inter',system-ui,sans-serif }
+.ip-narrow { display:none }
+.ip-w { fill:none;stroke:#C5A25B;stroke-width:1.6;stroke-linecap:square;
+ stroke-dasharray:1400;stroke-dashoffset:1400;animation:ipDraw 14s ease-in-out infinite }
+.ip-loop { fill:none;stroke:#D8BF94;stroke-width:1.4;stroke-dasharray:5 6;
+ opacity:0;animation:ipFade 14s ease-in-out infinite;animation-delay:1.4s }
+.ip-node { fill:rgba(11,31,63,.9);stroke:#C5A25B;stroke-width:1.4;
+ opacity:0;animation:ipFade 14s ease-in-out infinite }
+.ip-node-end { fill:rgba(197,162,91,.14) }
+.ip-grid { opacity:0;animation:ipFade 14s ease-in-out infinite }
+.ip-n { fill:#C5A25B;font-size:11px;font-weight:700;letter-spacing:1.6px }
+.ip-t { fill:#D8E0EE;font-size:15px;font-weight:600;letter-spacing:.4px }
+.ip-s { fill:#9FB0CD;font-size:11.5px }
+.ip-ch { fill:#D8BF94;font-size:10px;font-weight:700;letter-spacing:1.6px }
+.ip-lb text { opacity:0;animation:ipFade 14s ease-in-out infinite }
+.ip-d1 { animation-delay:0s }
+.ip-d2 { animation-delay:.3s }
+.ip-d3 { animation-delay:.6s }
+.ip-d4 { animation-delay:.9s }
+.ip-d5 { animation-delay:1.2s }
+.ip-l1 { animation-delay:1.5s }
+.ip-l2 { animation-delay:1.8s }
+.ip-l3 { animation-delay:2.1s }
+.ip-l4 { animation-delay:2.4s }
+.ip-l5 { animation-delay:2.7s }
+.ip-l6 { animation-delay:3.1s }
+.ip-dot { fill:#fff;filter:drop-shadow(0 0 6px rgba(216,191,148,.9)) }
+.ip-cap { fill:#6F7F99;font-size:11px;font-style:italic;opacity:0;
+ animation:ipFade 14s ease-in-out infinite;animation-delay:3.4s }
+@keyframes ipDraw { 0%{stroke-dashoffset:1400} 18%{stroke-dashoffset:0}
+ 92%{stroke-dashoffset:0;opacity:1} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes ipFade { 0%,10%{opacity:0} 22%{opacity:1} 92%{opacity:1} 100%{opacity:0} }
+@media (max-width: 900px) {
+ .ip { max-width: 420px; margin: 0 auto; }
+ .ip-wide { display:none }
+ .ip-narrow { display:block }
+}
+@media (prefers-reduced-motion: reduce) {
+ .ip-w,.ip-loop,.ip-node,.ip-grid,.ip-lb text,.ip-cap { opacity:1;animation:none;stroke-dashoffset:0 }
+ .ip-dot { display:none }
+}
+
+/* multiplex panel (cases-diagnostics.html) */
+/* ─ MULTIPLEX PANEL DIAGRAM ─ */
+ .mx { width:100%;height:auto;display:block;font-family:'Inter',system-ui,sans-serif }
+.mx-narrow { display:none }
+.mx-on { fill:rgba(197,162,91,.16);stroke:#C5A25B;stroke-width:1.4;
+ opacity:0;animation:mxFade 14s ease-in-out infinite }
+.mx-off { fill:none;stroke:#5C6B86;stroke-width:1.2;stroke-dasharray:3 3;
+ opacity:0;animation:mxFade 14s ease-in-out infinite;animation-delay:2.2s }
+.mx-cnt { fill:#D8E0EE;font-size:15px;font-weight:600 }
+.mx-cnt em { font-style:normal;fill:#C5A25B }
+.mx-mk { fill:#C5A25B }
+.mx-s { fill:#D8E0EE;font-size:12.5px }
+.mx-lb text, .mx-lb rect { opacity:0;animation:mxFade 14s ease-in-out infinite }
+.mx-l1 { animation-delay:2.5s }
+.mx-l2 { animation-delay:2.8s }
+.mx-l3 { animation-delay:3.1s }
+.mx-l4 { animation-delay:3.4s }
+.mx-cap { fill:#6F7F99;font-size:11px;font-style:italic;opacity:0;
+ animation:mxFade 14s ease-in-out infinite;animation-delay:3.7s }
+@keyframes mxFade { 0%,8%{opacity:0} 20%{opacity:1} 92%{opacity:1} 100%{opacity:0} }
+@media (max-width: 900px) {
+ .mx { max-width: 420px; margin: 0 auto; }
+ .mx-wide { display:none }
+ .mx-narrow { display:block }
+}
+@media (prefers-reduced-motion: reduce) {
+ .mx-on,.mx-off,.mx-lb text,.mx-lb rect,.mx-cap { opacity:1;animation:none }
+}
+
+/* one health (cases-veterinary.html) */
+/* ─ ONE HEALTH DIAGRAM ─ */
+ .oh { width:100%;height:auto;display:block;font-family:'Inter',system-ui,sans-serif }
+.oh-narrow { display:none }
+.oh-c { fill:rgba(197,162,91,.05);stroke:#C5A25B;stroke-width:1.5;
+ stroke-dasharray:760;stroke-dashoffset:760;animation:ohDraw 14s ease-in-out infinite }
+.oh-mk { fill:rgba(11,31,63,.95);stroke:#D8BF94;stroke-width:1.5;
+ opacity:0;animation:ohFade 14s ease-in-out infinite }
+.oh-mn { fill:#D8BF94;font-size:9.5px;font-weight:700;text-anchor:middle;
+ opacity:0;animation:ohFade 14s ease-in-out infinite }
+.oh-dm { fill:#C5A25B;font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-anchor:middle }
+.oh-n { fill:#C5A25B;font-size:11px;font-weight:700;letter-spacing:1.4px }
+.oh-t { fill:#D8E0EE;font-size:12.5px;font-weight:600 }
+.oh-s { fill:#9FB0CD;font-size:11px }
+.oh-lb text { opacity:0;animation:ohFade 14s ease-in-out infinite }
+.oh-d1 { animation-delay:0s }
+.oh-d2 { animation-delay:.45s }
+.oh-d3 { animation-delay:.9s }
+.oh-m1 { animation-delay:1.5s }
+.oh-m2 { animation-delay:1.8s }
+.oh-m3 { animation-delay:2.1s }
+.oh-l1 { animation-delay:2.4s }
+.oh-l2 { animation-delay:2.7s }
+.oh-l3 { animation-delay:3.0s }
+.oh-l0 { animation-delay:1.3s }
+.oh-cap { fill:#6F7F99;font-size:11px;font-style:italic;opacity:0;
+ animation:ohFade 14s ease-in-out infinite;animation-delay:3.4s }
+@keyframes ohDraw { 0%{stroke-dashoffset:760} 20%{stroke-dashoffset:0}
+ 92%{stroke-dashoffset:0;opacity:1} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes ohFade { 0%,10%{opacity:0} 24%{opacity:1} 92%{opacity:1} 100%{opacity:0} }
+@media (max-width: 900px) {
+ .oh { max-width: 420px; margin: 0 auto; }
+ .oh-wide { display:none }
+ .oh-narrow { display:block }
+}
+@media (prefers-reduced-motion: reduce) {
+ .oh-c,.oh-mk,.oh-mn,.oh-lb text,.oh-cap { opacity:1;animation:none;stroke-dashoffset:0 }
+}
+
+/* The slot the diagrams sit in. The inner-page hero is a two-column grid; the
+   figure is the right column. Text column starts at the top, figure centres
+   against it, so a short diagram does not leave a pocket under the headline. */
+.hero.has-figure .hero-inner { align-items: center; gap: 56px; }
+.hero.has-figure .hero-figure { min-width: 0; }
+.hero.has-figure .hero-figure svg { max-height: 460px; }
+@media (max-width: 900px) {
+ .hero.has-figure .hero-inner { grid-template-columns: 1fr; gap: 36px; align-items: start; }
+ }
+
+/* ─ SCROLL REVEAL ─
+   The card grids already carried .fade-in, but that animation runs on load, so
+   anything below the fold had finished before you reached it: the page looked
+   static while scrolling. The reveal gate below holds a block until it enters
+   the viewport, the same way the leadership profiles on the live site do it.
+   The opacity is only applied once the script has set .reveal-on on <html>, so
+   with JavaScript off every block stays visible. */
+.reveal-on .reveal {
+ opacity: 0;
+ transform: translateY(18px);
+ transition: opacity .6s ease-out, transform .6s ease-out;
+ }
+.reveal-on .reveal.in-view { opacity: 1; transform: none; }
+.reveal-on .reveal-group > * {
+ opacity: 0;
+ transform: translateY(18px);
+ transition: opacity .55s ease-out, transform .55s ease-out;
+ }
+.reveal-on .reveal-group.in-view > * { opacity: 1; transform: none; }
+.reveal-on .reveal-group.in-view > *:nth-child(2) { transition-delay: .08s; }
+.reveal-on .reveal-group.in-view > *:nth-child(3) { transition-delay: .16s; }
+.reveal-on .reveal-group.in-view > *:nth-child(4) { transition-delay: .24s; }
+.reveal-on .reveal-group.in-view > *:nth-child(5) { transition-delay: .32s; }
+.reveal-on .reveal-group.in-view > *:nth-child(6) { transition-delay: .40s; }
+@media (prefers-reduced-motion: reduce) {
+ .reveal-on .reveal,
+ .reveal-on .reveal-group > * { opacity: 1; transform: none; transition: none; }
+ }

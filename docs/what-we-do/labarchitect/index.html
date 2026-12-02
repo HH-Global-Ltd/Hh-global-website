@@ -484,7 +484,7 @@
  <a href="/start-a-project/" class="nav-cta">Start a Project</a>
  </div>
 </nav>
-<section class="hero" id="hero">
+<section class="hero has-figure" id="hero">
  <div class="hero-decor"></div>
  <div class="hero-inner">
  <div class="hero-content">
@@ -495,9 +495,60 @@
  <a href="/start-a-project/" class="btn btn-gold">Discuss a LabArchitect project</a>
  </div>
  </div>
+ <div class="hero-figure">
+<svg class="lp" viewBox="0 0 900 620" role="img"
+  aria-label="Architectural plan of a laboratory. The upper range runs sample receipt, preparation and cold store from left to right. The lower range returns right to left through the main laboratory, gowning lobby, clean room and data and reporting, so the sample route runs as a single continuous one-way flow through every doorway.">
+ <defs>
+  <pattern id="lpGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+   <path d="M30 0 L0 0 0 30" fill="none" stroke="#C5A25B" stroke-width=".4" opacity=".13"/>
+  </pattern>
+ </defs>
+ <rect x="0" y="0" width="900" height="620" fill="none"/>
+ <rect class="lp-grid" x="40" y="40" width="820" height="540" fill="url(#lpGrid)"/>
+
+ <!-- outer envelope -->
+ <rect class="lp-w lp-d1" x="40" y="40" width="820" height="540" rx="2"/>
+
+ <!-- upper partitions, door gaps centred on the circulation axis y=165 -->
+ <path class="lp-w lp-d2" d="M300 40 L300 140 M300 190 L300 280"/>
+ <path class="lp-w lp-d2" d="M560 40 L560 140 M560 190 L560 280"/>
+
+ <!-- band divider, one door carrying cold store into the main laboratory -->
+ <path class="lp-w lp-d3" d="M40 280 L685 280 M735 280 L860 280"/>
+
+ <!-- lower partitions, door gaps centred on the circulation axis y=430 -->
+ <path class="lp-w lp-d4" d="M560 280 L560 405 M560 455 L560 580"/>
+ <path class="lp-w lp-d4" d="M430 280 L430 405 M430 455 L430 580"/>
+ <path class="lp-w lp-d5" d="M280 280 L280 405 M280 455 L280 580"/>
+
+ <!-- clean room, marked as the controlled zone -->
+ <rect class="lp-clean lp-d6" x="280" y="280" width="150" height="300"/>
+
+ <!-- room labels -->
+ <g class="lp-lb">
+  <text class="lp-n lp-l1" x="60" y="72">01</text><text class="lp-t lp-l1" x="60" y="92">Sample receipt</text>
+  <text class="lp-n lp-l2" x="320" y="72">02</text><text class="lp-t lp-l2" x="320" y="92">Preparation</text>
+  <text class="lp-n lp-l3" x="580" y="72">03</text><text class="lp-t lp-l3" x="580" y="92">Cold store</text>
+  <text class="lp-n lp-l4" x="580" y="312">04</text><text class="lp-t lp-l4" x="580" y="332">Main laboratory</text>
+  <text class="lp-n lp-l5" x="450" y="312">05</text><text class="lp-t lp-l5" x="450" y="332">Gowning</text>
+  <text class="lp-n lp-l6" x="300" y="312">06</text><text class="lp-t lp-l6" x="300" y="332">Clean room</text>
+  <text class="lp-s lp-l6" x="300" y="350">ISO 7</text>
+  <text class="lp-n lp-l7" x="60" y="312">07</text><text class="lp-t lp-l7" x="60" y="332">Data &amp; reporting</text>
+ </g>
+
+ <!-- the route a sample takes -->
+ <path class="lp-flow" id="lpRoute"
+   d="M120 110 L120 165 L710 165 L710 430 L200 430 L200 520"/>
+ <circle class="lp-dot" r="5"><animateMotion dur="14s" repeatCount="indefinite"
+   keyPoints="0;0;1;1" keyTimes="0;0.28;0.92;1" calcMode="linear">
+   <mpath href="#lpRoute"/></animateMotion></circle>
+
+ <text class="lp-cap" x="40" y="606">Indicative plan. Every deployment is drawn to the work it has to carry.</text>
+</svg>
+ </div>
  </div>
 </section><section class="section" id="purpose">
- <div class="container">
+ <div class="container reveal">
  <div class="section-tag">Designed Around Purpose</div>
  <h2 class="section-heading">A laboratory designed around its real purpose</h2>
  <p class="section-lead">A successful laboratory begins with a clear understanding of what it must do, for whom, at what volume, to what standard and with which evidence of control. LabArchitect connects those decisions to the facility, equipment, workflows, methods, data, quality systems and people required to operate reliably.</p>
@@ -506,7 +557,7 @@
  <div class="container">
  <div class="section-tag">Where It Can Help</div>
  <h2 class="section-heading">Where LabArchitect can help</h2>
- <ul class="arrow-list cols-2">
+ <ul class="arrow-list cols-2 reveal-group">
  <li><span>&rarr;</span>Laboratory purpose, scope, operating model and governance</li>
  <li><span>&rarr;</span>Service, test and workflow definition</li>
  <li><span>&rarr;</span>Facility, zoning, utility and environmental requirements</li>
@@ -522,7 +573,7 @@
  <div class="container">
  <div class="section-tag">The Pathway</div>
  <h2 class="section-heading">Use the complete pathway or select a module</h2>
- <div class="engage-steps steps-6">
+ <div class="engage-steps steps-6 reveal-group">
  <div class="engage-step">
  <div class="engage-icon">1</div>
  <p>Define the need: purpose, users, services, standards, capacity and constraints.</p>
@@ -553,7 +604,7 @@
  <div class="container">
  <div class="section-tag">Typical Outputs</div>
  <h2 class="section-heading">Typical outputs</h2>
- <ul class="arrow-list cols-2">
+ <ul class="arrow-list cols-2 reveal-group">
  <li><span>&rarr;</span>Laboratory concept and requirements brief</li>
  <li><span>&rarr;</span>Operating model and implementation roadmap</li>
  <li><span>&rarr;</span>Facility, equipment and workflow specification</li>
@@ -564,7 +615,7 @@
  </ul>
  </div>
 </section><section class="closing-cta" id="contact">
- <div class="container">
+ <div class="container reveal">
  <h2>Planning a new laboratory or strengthening an existing one?</h2>
  <p>Tell us what the laboratory needs to achieve and where the project currently stands. We will help define a sensible starting point.</p>
  <div class="hero-btns">
@@ -619,6 +670,36 @@
        document.querySelectorAll('.dropdown.open').forEach(function (o) { o.classList.remove('open'); });
      }
    });
+ })();
+</script>
+
+<script>
+ (function () {
+   var els = [].slice.call(document.querySelectorAll('.reveal, .reveal-group'));
+   if (!els.length) return;
+   document.documentElement.classList.add('reveal-on');
+   function show(el) { el.classList.add('in-view'); }
+   function sweep() {
+     var h = window.innerHeight || document.documentElement.clientHeight;
+     for (var i = els.length - 1; i >= 0; i--) {
+       var el = els[i];
+       if (el.getBoundingClientRect().top < h * 0.92) { show(el); els.splice(i, 1); }
+     }
+     if (!els.length) { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); }
+   }
+   var ticking = false;
+   function queue() {
+     if (ticking) return;
+     ticking = true;
+     window.requestAnimationFrame(function () { ticking = false; sweep(); });
+   }
+   window.addEventListener('scroll', queue, { passive: true });
+   window.addEventListener('resize', queue);
+   sweep();
+   /* Failsafe: a reveal that never fires would leave the page blank below the
+      fold, which is far worse than losing the animation. After 6s anything
+      still hidden is shown regardless. */
+   window.setTimeout(function () { els.forEach(show); els.length = 0; }, 6000);
  })();
 </script>
 </body>
