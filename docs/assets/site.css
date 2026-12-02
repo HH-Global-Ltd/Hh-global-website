@@ -1087,3 +1087,21 @@ a.card-link {
 @media (max-width: 768px) {
  .project-form { grid-template-columns: 1fr; }
  }
+
+/* The engagement strip is five steps on the homepage but four or six on the
+   service pages. Without a count class a six-step row wraps to 5 + 1 and
+   leaves the last step stranded under a dangling connector. */
+.engage-steps.steps-4 { grid-template-columns: repeat(4, 1fr); }
+.engage-steps.steps-5 { grid-template-columns: repeat(5, 1fr); }
+.engage-steps.steps-6 { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1100px) {
+ .engage-steps.steps-6 { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+ .engage-steps.steps-6::before { display: none; }
+ }
+@media (max-width: 900px) {
+ .engage-steps.steps-4, .engage-steps.steps-5 { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+ .engage-steps.steps-4::before, .engage-steps.steps-5::before { display: none; }
+ }
+@media (max-width: 600px) {
+ .engage-steps.steps-4, .engage-steps.steps-5, .engage-steps.steps-6 { grid-template-columns: repeat(2, 1fr); }
+ }
