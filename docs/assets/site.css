@@ -1260,3 +1260,15 @@ a.card-link {
 .hero .hero-services a:hover strong::after,
 .hero .hero-services a:focus-visible strong::after { opacity: 1; transform: translateX(0); }
 .hero .hero-services a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Mark, 2 Dec: the calls to action move out of the headline column and sit
+   under the six services, so the band reads headline, approach, services,
+   then the two ways in. */
+.hero .hero-btns-row {
+ margin-top: 32px;
+ padding-top: 28px;
+ border-top: 1px solid rgba(201,170,125,0.35);
+ display: flex;
+ flex-wrap: wrap;
+ gap: 14px;
+ }
