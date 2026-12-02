@@ -943,3 +943,147 @@ nav .nav-links a { font-size: 13px; }
 @media (max-width: 900px) {
  .pub-grid { grid-template-columns: 1fr; }
  }
+
+/* ─ RESTRUCTURE COMPONENTS (12-page structure, Dec 2026) ─
+   Added for the service, work, insight and about pages built from the
+   website copy document. Column-count modifiers let one grid serve two,
+   three, four or six items without per-page inline styles. */
+.pillars-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.pillars-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.pillars-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.pillars-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
+
+.arrow-list {
+ list-style: none;
+ padding: 0;
+ margin: 40px 0 0;
+ display: grid;
+ gap: 12px 40px;
+ }
+.arrow-list.cols-1 { grid-template-columns: 1fr; }
+.arrow-list.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.arrow-list li {
+ font-size: 15px;
+ line-height: 1.45;
+ color: var(--text-light);
+ padding-left: 22px;
+ position: relative;
+ }
+.arrow-list li > span {
+ position: absolute;
+ left: 0;
+ color: var(--gold);
+ }
+
+/* The engagement strip is used on the service pages for process steps that
+   carry no sub-heading, so the number sits directly above its sentence. */
+.engage-step > p:only-of-type { margin-top: 14px; }
+
+.closing-cta {
+ padding: 80px 32px;
+ background:
+ linear-gradient(160deg, rgba(11,31,63,0.55) 0%, rgba(21,45,85,0.55) 40%, rgba(30,58,110,0.55) 100%),
+ url('/hero-bg-cells.jpg') center/cover no-repeat;
+ text-align: center;
+ }
+.closing-cta h2 { color: var(--white); margin-bottom: 20px; }
+.closing-cta h2 em { color: var(--gold); font-style: italic; }
+.closing-cta p {
+ color: rgba(255,255,255,0.65);
+ font-size: 17px;
+ line-height: 1.45;
+ margin: 0 auto 32px;
+ max-width: 680px;
+ }
+.closing-cta .hero-btns { justify-content: center; }
+.closing-cta .btn-outline { color: var(--white); border-color: rgba(255,255,255,0.4); }
+
+.status-flag {
+ display: inline-block;
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 1.5px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 10px;
+ }
+
+@media (max-width: 900px) {
+ .pillars-grid.cols-3, .pillars-grid.cols-4, .pillars-grid.cols-6 { grid-template-columns: repeat(2, 1fr); }
+ }
+@media (max-width: 768px) {
+ .pillars-grid.cols-2, .pillars-grid.cols-3, .pillars-grid.cols-4, .pillars-grid.cols-6 { grid-template-columns: 1fr; }
+ .arrow-list.cols-2 { grid-template-columns: 1fr; }
+ }
+
+.card-cta { margin: 14px 0 0; }
+.card-cta a,
+a.card-link {
+ color: var(--navy-mid);
+ border-bottom: 1px solid var(--gold);
+ text-decoration: none;
+ font-weight: 600;
+ font-size: 14px;
+ }
+.card-cta a:hover, a.card-link:hover { color: var(--gold); }
+
+/* ─ PROJECT ENQUIRY FORM (Start a Project) ─ */
+.project-form {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 18px 24px;
+ margin-top: 40px;
+ max-width: 860px;
+ }
+.project-form .form-row { display: flex; flex-direction: column; }
+.project-form .form-row:has(textarea),
+.project-form .form-consent,
+.project-form button,
+.project-form .form-msg { grid-column: 1 / -1; }
+.project-form label {
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 1px;
+ text-transform: uppercase;
+ color: var(--navy-mid);
+ margin-bottom: 6px;
+ }
+.project-form input[type="text"],
+.project-form input[type="email"],
+.project-form select,
+.project-form textarea {
+ width: 100%;
+ padding: 12px 14px;
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ background: var(--white);
+ color: var(--navy);
+ font-size: 14px;
+ font-family: inherit;
+ box-sizing: border-box;
+ }
+.project-form textarea { resize: vertical; }
+.project-form input:focus,
+.project-form select:focus,
+.project-form textarea:focus {
+ outline: none;
+ border-color: var(--gold);
+ }
+.project-form .form-consent label {
+ display: flex;
+ gap: 10px;
+ align-items: flex-start;
+ text-transform: none;
+ letter-spacing: 0;
+ font-weight: 400;
+ font-size: 13px;
+ line-height: 1.45;
+ color: var(--text-light);
+ }
+.project-form .form-consent input { margin-top: 3px; flex: 0 0 auto; }
+.project-form button { justify-self: start; }
+.project-form .form-msg { font-size: 13px; margin: 0; display: none; }
+.project-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 768px) {
+ .project-form { grid-template-columns: 1fr; }
+ }
