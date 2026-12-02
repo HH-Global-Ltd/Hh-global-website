@@ -1124,3 +1124,52 @@ a.card-link {
 @media (max-width: 600px) {
  .engage-steps.steps-4, .engage-steps.steps-5, .engage-steps.steps-6 { grid-template-columns: repeat(2, 1fr); }
  }
+
+/* The hero is a flex ROW laid out in each page's own style block, so a second
+   child lands beside the first instead of under it. Two class names beat the
+   one in that block, so this wins wherever it sits in the cascade. */
+.hero.has-services { flex-direction: column; align-items: stretch; justify-content: center; }
+
+/* ─ CONDENSED HERO (proposition and the six services in one section) ─
+   The six service names sit inside the hero band on a gold rule, so a first
+   time visitor sees who HH is and what HH sells without scrolling, and each
+   name is the way deeper. */
+.hero-services {
+ margin-top: 40px;
+ padding-top: 28px;
+ border-top: 1px solid rgba(201,170,125,0.35);
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 22px 32px;
+ }
+.hero-services a {
+ text-decoration: none;
+ display: block;
+ padding-left: 14px;
+ border-left: 2px solid rgba(201,170,125,0.5);
+ transition: border-color .2s;
+ }
+.hero-services a:hover { border-left-color: var(--gold); }
+.hero-services strong {
+ display: block;
+ color: #fff;
+ font-size: 14px;
+ font-weight: 600;
+ letter-spacing: .2px;
+ margin-bottom: 4px;
+ }
+.hero-services a:hover strong { color: var(--gold); }
+.hero-services span {
+ display: block;
+ color: rgba(255,255,255,0.55);
+ font-size: 12.5px;
+ line-height: 1.4;
+ }
+.hero-note {
+ margin-top: 26px;
+ font-size: 13.5px;
+ color: rgba(255,255,255,0.5);
+ }
+.hero-note em { color: var(--gold); font-style: normal; }
+@media (max-width: 900px) { .hero-services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .hero-services { grid-template-columns: 1fr; gap: 16px; } }
