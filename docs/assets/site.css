@@ -1225,3 +1225,38 @@ a.card-link {
  .hero-partner { margin-top: 26px; padding-top: 20px; }
  .hero .hero-partner-body p { font-size: 14px; }
  }
+
+/* Mark, 2 Dec: make it obvious the six service names are links. The previous
+   hover only shifted the left rule, which is easy to miss. Now the name turns
+   gold, an arrow appears, the rule thickens and the block takes a faint tint.
+   Specificity carries .hero because each page's own style block loads after
+   this file and would otherwise win at equal weight. */
+.hero .hero-services a {
+ cursor: pointer;
+ padding: 4px 10px 4px 14px;
+ margin: -4px -10px -4px 0;
+ border-radius: 2px;
+ transition: border-color .18s, background-color .18s;
+ }
+.hero .hero-services a strong { transition: color .18s; }
+.hero .hero-services a strong::after {
+ content: '\2192';
+ display: inline-block;
+ margin-left: 7px;
+ color: var(--gold);
+ opacity: 0;
+ transform: translateX(-4px);
+ transition: opacity .18s, transform .18s;
+ }
+.hero .hero-services a:hover,
+.hero .hero-services a:focus-visible {
+ border-left-color: var(--gold);
+ border-left-width: 3px;
+ padding-left: 13px;
+ background-color: rgba(201,170,125,0.10);
+ }
+.hero .hero-services a:hover strong,
+.hero .hero-services a:focus-visible strong { color: var(--gold); }
+.hero .hero-services a:hover strong::after,
+.hero .hero-services a:focus-visible strong::after { opacity: 1; transform: translateX(0); }
+.hero .hero-services a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
