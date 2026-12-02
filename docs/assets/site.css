@@ -1173,3 +1173,14 @@ a.card-link {
 .hero-note em { color: var(--gold); font-style: normal; }
 @media (max-width: 900px) { .hero-services { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .hero-services { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Phones: the condensed hero stacks content, images, six services and the
+   note, which on a 375px viewport ran to 1503px, over two screens before the
+   first section. The one-line service descriptions go; the names alone still
+   say what HH sells and are still the way deeper. */
+@media (max-width: 520px) {
+ .hero-services { margin-top: 28px; padding-top: 20px; gap: 12px; }
+ .hero-services span { display: none; }
+ .hero-services strong { margin-bottom: 0; }
+ .hero-note { margin-top: 18px; font-size: 13px; }
+ }
