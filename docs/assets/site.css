@@ -181,6 +181,8 @@ nav .nav-links a { font-size: 13px; }
  transition: all 0.25s;
  position: relative;
  overflow: hidden;
+ display: flex;
+ flex-direction: column;
  }
 .pillar-card::before {
  content: '';
@@ -196,6 +198,12 @@ nav .nav-links a { font-size: 13px; }
  margin: 0;
  padding-left: 20px;
  }
+/* Bottom-pin a card's trailing list so every card in a row ends on the same
+   line. Specificity must beat the per-page `ul:not([class])` rules, which set
+   margin-top at equal specificity and sit later in the cascade. */
+.pillars-grid .pillar-card > ul:last-child { margin-top: auto; }
+.pillar-card > p.card-cta { margin: 14px 0 0; }
+.pillars-grid .pillar-card > p.card-cta:last-child { margin-top: auto; }
 .pillar-card li {
  font-size: 13px;
  line-height: 1.4;
